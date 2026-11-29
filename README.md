@@ -47,8 +47,8 @@ This project sets up and configures NGINX as both a web server and a load balanc
 2. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/patricnilackshan/nginx-starter.git
-   cd nginx-starter
+   git clone https://github.com/patricnilackshan/Nginx-Starter.git
+   cd Nginx-Starter
    ```
 
 3. **Start NGINX with the project config.** All paths in `nginx.conf` are relative to the `-p` prefix, so it works from any location and OS, with no edits needed. It listens on port `8080` and writes logs to `logs/`:
@@ -102,7 +102,7 @@ Refreshing `/proxy/` cycles through the responses `I am an endpoint 1111`, `2222
 ## Project Structure
 
 ```
-nginx-starter/
+Nginx-Starter/
 ├── nginx.conf          # commented NGINX config: upstream, locations, redirect, rewrite
 ├── index.html          # root page
 ├── vegetables/         # index.html for /vegetables/ and /carbs
