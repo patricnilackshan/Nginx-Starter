@@ -17,7 +17,7 @@ This project sets up and configures NGINX as both a web server and a load balanc
 
 ## Features
 
-- Static file serving from a configurable `$root_folder` document root
+- Portable static file serving: every path is relative to the `-p` prefix, so the config runs unchanged on macOS, Linux and Windows
 - Exact (`=`), prefix and case-insensitive regex (`~*`) location matching
 - `alias` vs `root` comparison (`/carbs` serves the `vegetables` folder)
 - `try_files` with custom index files (`/colors`, `/counter/<digits>`)
@@ -42,49 +42,48 @@ This project sets up and configures NGINX as both a web server and a load balanc
 
 ### Installation & Run
 
-1. **Download and set up NGINX** from the [official website](https://nginx.org).
+1. **Install NGINX** (e.g. `brew install nginx`, `sudo apt install nginx`, or the [official download](https://nginx.org)).
 
-2. **Clone the repository** inside your NGINX folder. `nginx.conf` expects the project directory to be named `nginx-starter` (the default clone name; otherwise update the paths in `nginx.conf`):
+2. **Clone the repository:**
 
    ```bash
    git clone https://github.com/patricnilackshan/nginx-starter.git
+   cd nginx-starter
    ```
 
-3. **Set the document root.** Before starting NGINX, set `$root_folder` in `nginx-starter/nginx.conf` to the directory that contains `nginx-starter` (it currently points to a Windows path, `C:\Users/PATRIC/Downloads/nginx`). For example:
-
-   ```nginx
-   set $root_folder "/usr/share/nginx";
-   ```
-
-4. **Start NGINX with the custom configuration** (from the NGINX folder):
+3. **Start NGINX with the project config.** All paths in `nginx.conf` are relative to the `-p` prefix, so it works from any location and OS, with no edits needed. It listens on port `8080` and writes logs to `logs/`:
 
    ```bash
-   ./nginx -c nginx-starter/nginx.conf
+   nginx -p "$(pwd)" -c nginx.conf
    ```
 
-5. **Reload NGINX after editing the configuration:**
+   Then open http://localhost:8080.
+
+4. **Reload after editing the configuration:**
 
    ```bash
-   ./nginx -c nginx-starter/nginx.conf -s reload
+   nginx -p "$(pwd)" -c nginx.conf -s reload
    ```
 
-6. **Start the backend servers to test the load balancer:**
+5. **Start the backend servers to test the load balancer** (in a second terminal):
 
    ```bash
-   cd nginx-starter/server
+   cd server
    npm install
    npm run start      # runs index_1.js, index_2.js and index_3.js in parallel (ports 1111, 2222, 3333)
    ```
 
-7. **Stop NGINX:**
+   Refresh http://localhost:8080/proxy/ to see requests rotate across the three backends.
+
+6. **Stop NGINX:**
 
    ```bash
-   ./nginx -s stop
+   nginx -p "$(pwd)" -c nginx.conf -s stop
    ```
 
 ## Usage
 
-The following routes are configured on `127.0.0.1:80`:
+The following routes are configured on `127.0.0.1:8080`:
 
 | Route | Behavior |
 |-------|----------|
@@ -109,6 +108,7 @@ nginx-starter/
 ├── vegetables/         # index.html for /vegetables/ and /carbs
 ├── fruits/             # fruits.html for /fruits/
 ├── colors/             # colors.html for /colors
+├── logs/               # access/error logs and pid (contents gitignored)
 └── server/             # three Express backends (index_1/2/3.js) for load balancing
     └── package.json    # start script runs all three with npm-run-all
 ```

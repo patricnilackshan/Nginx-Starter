@@ -4,3 +4,8 @@
 # Local / OS files
 .DS_Store
 .env
+
+# NGINX runtime files
+logs/*
+!logs/.gitkeep
+*_temp/
