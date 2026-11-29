@@ -1,2 +1,6 @@
 /server/node_modules/
 /server/package-lock.json
+
+# Local / OS files
+.DS_Store
+.env
