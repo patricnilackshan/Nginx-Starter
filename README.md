@@ -44,13 +44,13 @@ This project sets up and configures NGINX as both a web server and a load balanc
 
 1. **Download and set up NGINX** from the [official website](https://nginx.org).
 
-2. **Clone the repository** inside your NGINX folder. `nginx.conf` expects the project directory to be named `nginx-Beginner-Project`, so clone it under that name (or update the paths in `nginx.conf`):
+2. **Clone the repository** inside your NGINX folder. `nginx.conf` expects the project directory to be named `nginx-starter` (the default clone name; otherwise update the paths in `nginx.conf`):
 
    ```bash
-   git clone https://github.com/patricnilackshan/Nginx-Starter-Project.git nginx-Beginner-Project
+   git clone https://github.com/patricnilackshan/nginx-starter.git
    ```
 
-3. **Set the document root.** Before starting NGINX, set `$root_folder` in `nginx-Beginner-Project/nginx.conf` to the directory that contains `nginx-Beginner-Project` (it currently points to a Windows path, `C:\Users/PATRIC/Downloads/nginx`). For example:
+3. **Set the document root.** Before starting NGINX, set `$root_folder` in `nginx-starter/nginx.conf` to the directory that contains `nginx-starter` (it currently points to a Windows path, `C:\Users/PATRIC/Downloads/nginx`). For example:
 
    ```nginx
    set $root_folder "/usr/share/nginx";
@@ -59,19 +59,19 @@ This project sets up and configures NGINX as both a web server and a load balanc
 4. **Start NGINX with the custom configuration** (from the NGINX folder):
 
    ```bash
-   ./nginx -c nginx-Beginner-Project/nginx.conf
+   ./nginx -c nginx-starter/nginx.conf
    ```
 
 5. **Reload NGINX after editing the configuration:**
 
    ```bash
-   ./nginx -c nginx-Beginner-Project/nginx.conf -s reload
+   ./nginx -c nginx-starter/nginx.conf -s reload
    ```
 
 6. **Start the backend servers to test the load balancer:**
 
    ```bash
-   cd nginx-Beginner-Project/server
+   cd nginx-starter/server
    npm install
    npm run start      # runs index_1.js, index_2.js and index_3.js in parallel (ports 1111, 2222, 3333)
    ```
@@ -103,7 +103,7 @@ Refreshing `/proxy/` cycles through the responses `I am an endpoint 1111`, `2222
 ## Project Structure
 
 ```
-Nginx-Starter-Project/
+nginx-starter/
 ├── nginx.conf          # commented NGINX config: upstream, locations, redirect, rewrite
 ├── index.html          # root page
 ├── vegetables/         # index.html for /vegetables/ and /carbs
